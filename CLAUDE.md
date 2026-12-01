@@ -148,3 +148,8 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   for Capparelli) of KR mod 9 / KR mod 12 / staircase identities: searches found none (Uncu–Zudilin 2106.02959 have
   finite sum refinements only). -> PURSUE: compute F(x,q), x marking #parts in residue sets mod m, test bivariate
   product form via bivariate exponent extraction. Control: Capparelli must show AAG refinement.
+- 12:50 UTC Refinement test DONE (src/refine*.py, signed_run.py). Control: Capparelli refined by #parts≡1 or ≡2 mod 3
+  detected as bivariate product (AAG) — engine OK. RESULT: for 11 KR-family identities (mod 9 x5, mod 12 x4, staircase
+  7/7a): NO bivariate product refinement for x marking parts in any residue subset mod 2..6, singletons/pairs mod 9,12,
+  #distinct sizes, #repeated sizes (2860 tests), nor weighted (0/1/2 per residue mod 3, 6; 8250 tests); NO non-trivial
+  signed products (x=-1, cube roots of unity; only sign on odd parts = q->-q, trivial). Negative "rigidity" result.
