@@ -160,3 +160,11 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   odd-parts — all probably in Agarwal 1988 JNT / Thapar thesis => likely KNOWN. Agent extracting known list.
 - 13:05 Extension (not seen in literature so far): wd threshold depending on parities of both consecutive parts
   (src/ncolour2.py, ncol_sweep2.py, 23400 rules, N=140).
+- 12:50-13:05 UTC n-colour results: parity-dependent wd thresholds give no new products (only RR, GG, LG, Agarwal mod
+  16/20 [found in Thapar survey thesis Thms 2.4.5-2.4.6 -> KNOWN], Andrews SIP Thm 31, dilations). No bivariate product
+  refinements of AA Thm18/19, Andrews mod 16, Agarwal mod 20 (80 tests). NEGATIVE.
+- KR template T(k,d,D,c): one template gives ALL 5 KR mod 9 (k=2) and all 4 KR mod 12 (k=3) identities, but k=4,5,6,
+  d=4, D in 2..6 give NOTHING (4400 rules). KR identities are 'sporadic' in this template. NEGATIVE (+ unifying remark).
+- Nandi (level 4 A2(2)): implemented incl. non-local N6 (src/nandi.py), reproduces N1,N2,N3 mod 14 exactly. Testing
+  whether Nandi has an AAG-type product refinement like Capparelli (novelty check: none found; Dousse-Hardiman-Konan
+  give quadruple sums). Running nandi_refine.py.
