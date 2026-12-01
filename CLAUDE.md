@@ -1,0 +1,103 @@
+# findformula5: discovering new Rogers–Ramanujan-type identities
+
+You're working in the GitHub repo **JacobGoodchild/findformula5** (new and empty). Work directly on **`main`**, and commit and push often.
+
+This is a long, autonomous research run. I won't be watching, so don't ask me questions. Make the most reasonable call, write down why in the log, and keep going. Don't stop early because "enough has been done". Keep exploring, proving and checking for as long as you can. If your environment lets you schedule wake-ups or reminders to yourself, keep one set at all times, so that hitting a usage limit pauses the run instead of ending it.
+
+**First thing:** copy this whole brief into `CLAUDE.md` at the top of the repo, with an empty `## Progress log` section underneath. That file is your memory if you get restarted. Read it again whenever you resume.
+
+---
+
+## The goal
+
+Discover and **prove** genuinely **new** partition identities of Rogers–Ramanujan type. In other words, find two different ways of counting partitions (or a $q$-series sum and an infinite product) that are always equal, where nobody has written that equality down before.
+
+I want **real, medium-level contributions**: results that people working on partitions and $q$-series would notice and cite. Ideally that means a whole **family** of identities, a new general theorem, or a new mechanism that produces many identities, rather than one isolated equation.
+
+Two outcomes count as failure: finding nothing, and finding things nobody cares about. Steer away from both.
+
+## What I do NOT want (lessons from my earlier runs)
+
+- **No hunting obscure closed forms** for constants or integrals.
+- **No chasing recent papers.** Don't scan recent preprints and answer their small questions or conjectures, and don't spend the run proving other people's open conjectures. Use the literature to know what's already known, not to choose your problem. My last run did this and it produced tiny answers to obscure papers.
+- **No moonshots.** Don't try to settle famous long-standing open problems.
+- **No rediscoveries.** My earlier runs kept "finding" results that were already published. Check novelty **before** you invest in a direction, and again before you claim anything.
+- **No emails, posts, uploads or submissions** of any kind. I publish myself.
+
+## Phase 1: map what's already known (do this BEFORE searching)
+
+Search the web properly and build `known/`, a machine-readable list of known identities and the search spaces that have already been swept. Starting points (use your judgement, and add more):
+
+- Slater's list of 130 identities, plus Sills' corrected and annotated version
+- Classical families: Euler, Schur, Göllnitz–Gordon, Andrews–Gordon, Andrews–Bressoud, Capparelli, Rogers–Ramanujan–Gordon, Bressoud's identities
+- Computer-search papers: Andrews' "Partitions with short sequences"-style work, Bowman–McLaughlin–Sills, McLaughlin's "Rogers–Ramanujan Computer Searches", Kanade–Russell (IdentityFinder), Kanade–Nandi–Russell, and later follow-ups
+- Overpartition, coloured-partition and Lie-algebra-derived identities (Primc, Meurman–Primc, Capparelli-type, Nandi, and so on)
+- The OEIS, which is great for checking whether a counting sequence is already known
+
+Then write `known/SWEPT.md`: which kinds of partition rules have already been searched, and how far. Pick search spaces that are **genuinely unexplored**, and log why you think so.
+
+## Phase 2: discovery
+
+You design the method. Some starting points:
+
+- **Rule-side searches.** Define families of partition rules (difference conditions at distance $k$, multiplicity and frequency conditions, parity or colour restrictions, conditions on the smallest or largest part, forbidden sub-patterns, multi-coloured parts, overpartitions and so on). Count the partitions of each $n$ up to a large $N$, then test whether the generating function equals a nice infinite product (congruence conditions, eta-quotients, theta-type products).
+- **Sum-side searches.** Search over $q$-hypergeometric sums and look for product forms. Bailey pairs and Bailey chains are a natural engine.
+- **Family-first thinking.** When one identity turns up, immediately ask whether it's one member of an infinite family (a modulus $k$, a parameter $a$, more colours) and search for the rest.
+- **Try new approaches.** Feel free to invent your own search strategies, and record what worked and what didn't.
+
+Test every candidate to a **high order** (thousands of terms if feasible) before taking it seriously. Kill weak or messy candidates quickly. Spend your time where the results look most surprising and most general.
+
+## Phase 3: novelty check (for every serious candidate)
+
+Before investing in a proof, check:
+1. against your `known/` database,
+2. the OEIS, for both sides' sequences,
+3. a proper web and literature search (arXiv, Google Scholar-type searches, the key papers above).
+
+Record the verdict in `results/NOVELTY.md`: **known**, **probably new**, or **new as far as searched**, with the searches you did. Drop anything that's known.
+
+## Phase 4: proofs
+
+Try hard to **prove** the best candidates, using whatever works: Bailey pairs and chains, $q$-difference equations, Andrews' linked-equations and recurrence methods, constant-term methods, bijections, or $q$-WZ / $q$-Zeilberger certification where possible. Computer-checkable certificates are ideal.
+
+Label every result honestly:
+- **Theorem (proved)**: a complete proof is written out and checked.
+- **Verified to order $N$**: matches to high order, but has no proof.
+- **Conjecture**: partially verified.
+
+## Phase 5: independent check
+
+Spawn **a fresh agent that hasn't seen your work** to act as a referee. It should check every proof, rerun the numerical checks, redo the novelty searches independently, and judge whether each result is trivial, known, or interesting. Fix what it finds, or downgrade.
+
+Keep a `verify_all.py` (or similar) that re-checks every claimed identity numerically from scratch.
+
+## Output
+
+- `results/RESULTS.md`: every result with its exact statement, label, proof (or proof file), numerical evidence and novelty verdict.
+- `SUMMARY.md`, for me, in **plain English, no jargon**:
+  - the best result, explained simply in two or three lines;
+  - an honest answer to: **"Would people working on partitions cite this? Why or why not?"**;
+  - what didn't work;
+  - the most promising unfinished idea, and what it would take to finish it.
+- A README with a short note that the work was done by an AI system (Claude) directed by me.
+
+**Don't write a paper yet.** I'll ask for the write-up separately when I'm ready. I'll then publish it myself as a Zenodo preprint.
+
+## Ground rules
+
+1. **Verify everything.** If a check fails, the result is wrong until shown otherwise.
+2. **Never invent citations, numbers, quotes or authors.** Only cite what you actually opened.
+3. **Honest labels.** Never call something proved when it was only matched numerically, or new when you haven't searched.
+4. **Compute on this session's own machine only.** No GitHub Actions or other cloud services, and don't hammer websites with automated requests.
+5. Run long jobs in the background with logs and resumable progress, and don't leave stray processes running.
+
+Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
+
+---
+
+## Run parameters
+- Run started 2026-12-01 11:49 UTC. User asked: run for 5 hours (until ~16:49 UTC) or until told to stop. Do NOT stop before then.
+- Work on `main` (as the brief says). Commit + push often.
+
+## Progress log
+
