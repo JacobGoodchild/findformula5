@@ -168,3 +168,12 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
 - Nandi (level 4 A2(2)): implemented incl. non-local N6 (src/nandi.py), reproduces N1,N2,N3 mod 14 exactly. Testing
   whether Nandi has an AAG-type product refinement like Capparelli (novelty check: none found; Dousse-Hardiman-Konan
   give quadruple sums). Running nandi_refine.py.
+- 13:10 UTC theta-sum detector (S*(q)_inf sparse but S not single product; src/thetascan.py, theta_classify.py): all
+  12 candidates = (poly x product) or rules with NON-STANDARD INITIAL CONDITIONS = linear combos of known products via
+  q-difference eqns (e.g. RR with parts>=3 = (G-H)/q). NEGATIVE.
+- Parity analogues of KR (period 6: KR template x frequency restrictions by part parity; 1104 rules, novelty search found
+  none in literature): only trivial products (conditions become vacuous). NEGATIVE.
+- A2(2) observation: Capparelli (lvl 3) and Nandi N1-N3 (lvl 4) products = prod 1/(1-q^n), n != 0, k+3, ±(k0+1),
+  ±(k1+1), ±(k0+k1+2) mod 2k+6. Predicts level-5 targets ±2..5, ±1,3,5,7, ±1,4,6,7 mod 16 = confirmed by arXiv:2511.12284
+  (Lund, 2025), which attempts level-5 difference conditions via vertex operators: INCOMPLETE (34 leading terms).
+  -> target-driven search src/lvl5.py (parity-periodic window-4 rules, 166k) running.
