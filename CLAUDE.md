@@ -184,3 +184,10 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
    for those two modules. Verified exact to q^600 (src/a11dp.py) + literal sub-multiset brute force to q^34
    (src/a11verify.py). Sweep of 2187 starting conditions (a11sweep.py) gives exactly these three products.
    NEXT: novelty check (Meurman–Primc bases for all A1(1) modules; Borcea duality paper; Lepowsky–Milne), then proof.
+- 13:40 UTC Level-L family R_L (generalising 2511.12284 Thm 7.1): with caps on small parts gives products of ALL
+  A2(2) level-(2L+1) modules for L=1..5 (Capparelli at L=1). BUT Meurman–Primc, Mem. AMS 137 (1999) = math/9806105
+  §11 (READ myself, eqs 11.1.12, 11.2.6, 11.2.8) give exactly these partition ideals & products for all levels; my
+  R_L sets are IDENTICAL as sets to MP's (2,1)/(1,2) ideals (src/mpcompare.py, all n<=22, L=1,2,3). => KNOWN. Dropped.
+  Lesson: MP-type linear 'skip' triple constraints (f_{3j+2}+f_{3j}+f_{3j-1}<=k) were NOT in my earlier sweep spaces.
+- Next idea: such MP-type linear triple constraints with other periods / sums might give a LOCAL rule for A2(2) EVEN
+  levels (Nandi level 4 needs a non-local condition; level 6 open). Check novelty of any hit.
