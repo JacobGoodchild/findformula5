@@ -101,3 +101,12 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
 
 ## Progress log
 
+- 11:50 Setup. Wake-up scheduled (send_later). Env: python3 + numpy/sympy/mpmath (pip installed), 4 cores.
+- 12:05 Phase 1 lit search started (Kanade–Russell 1411.5346 and KNR 1902.00790 search spaces read via fetch agent;
+  KR screened to q^30, KNR to q^25; no enumerated ranges). Built src/engine.py (frequency-window rule GFs + product
+  detection by exponent periodicity) — reproduces RR, Andrews–Gordon, Göllnitz–Gordon.
+- 12:15 Sweep1 (period P<=2, window<=3, single linear constraint per residue): only known identities (AG, parity-AG of
+  Andrews/Kursungoz type mod 8,12,20, dilations). Decision: move to richer space.
+- 12:25 engine2.py: multiple constraints per residue incl. 'indicator' constraints (parts i,j not both present).
+  Reproduces Kanade–Russell mod 9 I1. Sweep2 = distance-2 condition (f_i+f_{i+1}+f_{i+2}<=K3) + per-residue-mod-P caps
+  and adjacency bans; strictly contains KR "congruence at distance 1" templates. Running in background (logs/sweep2.log).
