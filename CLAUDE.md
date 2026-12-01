@@ -110,3 +110,11 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
 - 12:25 engine2.py: multiple constraints per residue incl. 'indicator' constraints (parts i,j not both present).
   Reproduces Kanade–Russell mod 9 I1. Sweep2 = distance-2 condition (f_i+f_{i+1}+f_{i+2}<=K3) + per-residue-mod-P caps
   and adjacency bans; strictly contains KR "congruence at distance 1" templates. Running in background (logs/sweep2.log).
+- 12:40 sweep2 (P<=5, K3=2; P<=4 K3=3, indicator bans) -> only RR, GG, Little Gollnitz, KR mod 9 (I1-I4 + 1,4,6,7 Hickerson),
+  plus trivial decomposable products. engine2 got 'ge' pattern bans; reproduces KR mod 12 I5.
+- 12:55 sweep3 (pattern bans, P<=3): only KR mod 9, KR mod 12 (+2 reflected companions {1,2,5,6,8,9,11},{1,4,5,6,7,9,10}).
+- 13:05 sweep4 overpartition analogues of distance-2 periodic rules (engine3.py, transition caching): ZERO product hits
+  (P<=3). Negative result: naive overpartition KR-analogues don't give products.
+- 13:15 sweep5: uniform (P=1) rules: window-W sum <=K, cap c, upward-closed bans on (f_m,f_{m+1}) and (f_m,f_{m+2}).
+  W=2 gives AG + Bressoud (mod 10 etc). W=3,K=4 gives NEW-LOOKING mod 12 hits: c=3, U1={(1,2),(2,1)},
+  U2={(1,3),(3,1)}: product excl {0,+-2,+-5} (init (0,1)) and excl {0,+-1,+-2} (init (0,3)). TO CHECK novelty.

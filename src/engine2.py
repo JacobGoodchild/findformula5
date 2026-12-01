@@ -11,6 +11,10 @@ def violates(cl, w):
     """constraint: (c, K) linear on frequencies, or (c, K, 'ind') linear on indicators [f>0]"""
     for con in cl:
         c, K = con[0], con[1]
+        if len(con) > 2 and con[2] == 'ge':
+            # c = thresholds; banned if w[j] >= c[j] for all j with c[j] > 0 (K ignored)
+            if all(x >= t for t, x in zip(c, w) if t > 0): return True
+            continue
         if len(con) > 2 and con[2] == 'ind':
             if sum(cj for cj, x in zip(c, w) if x) > K: return True
         elif sum(cj * x for cj, x in zip(c, w)) > K: return True

@@ -1,0 +1,25 @@
+{
+ "_note": "Machine-readable list of known Rogers-Ramanujan-type partition identities relevant to this project. 'freq_rule' gives the rule in frequency language (f_i = multiplicity of part i) when it fits; 'product' lists residues mod M of allowed parts (parts-in-residues form) unless stated. 'source' = where we saw it (search results / opened papers) or 'classical (standard textbook, Andrews 'Theory of Partitions')'.",
+ "identities": [
+  {"name":"Euler (distinct = odd)","freq_rule":"f_i<=1","product":"odd parts","source":"classical"},
+  {"name":"Rogers-Ramanujan 1","freq_rule":"f_i+f_{i+1}<=1","product":{"M":5,"res":[1,4]},"source":"classical"},
+  {"name":"Rogers-Ramanujan 2","freq_rule":"f_i+f_{i+1}<=1, f_1=0","product":{"M":5,"res":[2,3]},"source":"classical"},
+  {"name":"Andrews-Gordon (k,i)","freq_rule":"f_i+f_{i+1}<=k-1, f_1<=i-1","product":{"M":"2k+1","res":"not 0,+-i"},"source":"classical"},
+  {"name":"Andrews-Bressoud / Bressoud even moduli (k,i)","freq_rule":"f_i+f_{i+1}<=k-1, f_1<=i-1, and if f_j+f_{j+1}=k-1 then j f_j+(j+1)f_{j+1} == i-1 mod 2","product":{"M":"2k","res":"not 0,+-i"},"source":"classical; Kursungoz-Sellers 'Variations on Bressoud' (seen in search)"},
+  {"name":"Schur 1926","freq_rule":"distinct, difference>=3, >3 between multiples of 3","product":{"M":6,"res":[1,5]},"source":"classical"},
+  {"name":"Gollnitz-Gordon 1,2","freq_rule":"f_i+f_{i+1}<=1, plus f_{2j-2}+f_{2j-1}+f_{2j}<=1 (P=2,W=3)","product":{"M":8,"res":[[1,4,7],[3,4,5]]},"source":"classical; reproduced by src/engine.py"},
+  {"name":"Little Gollnitz","product":{"M":8,"res":[[1,5,6],[2,3,7]]},"source":"classical; reproduced by sweep2 (P=2/4)"},
+  {"name":"Gordon-Gollnitz (Andrews) mod 4k","product":"parts not == 2 mod 4, not 0,+-(2i-1) mod 4k","source":"classical"},
+  {"name":"Capparelli 1,2","product":{"M":6,"res":"parts ==2,3,4,6 / ==1,3,5? (Capparelli)"},"source":"Dousse 1811.02251 (seen in search); KR's CapparelliCheck (1,3,0,3)"},
+  {"name":"Andrews parity (2010) / Kim-Yee / Kursungoz parity variants of AG and Bressoud","freq_rule":"AG/Bressoud frequency conditions with odd (or even) parts appearing an even number of times","source":"Dousse-Jang 2603.05300, Dousse-Jang-Jouhet 2507.13239 (seen in search); our sweep1 P=2 found products mod 8,12,20 of this type"},
+  {"name":"Kanade-Russell mod 9 I1-I3","freq_rule":"f_i+f_{i+1}+f_{i+2}<=2; f_i<=2 iff i==0 mod 3 else <=1; parts i,i+1 both present only if i==1 mod 3","product":{"M":9,"res":[[1,3,6,8],[2,3,6,7],[3,4,5,6]]},"source":"arXiv:1411.5346 (read)"},
+  {"name":"Kanade-Russell mod 9 I4","product":{"M":9,"res":[2,3,5,8]},"source":"arXiv:1411.5346 (read)"},
+  {"name":"Hickerson companions to KR mod 9 (incl. 1,4,6,7 mod 9)","product":{"M":9,"res":[1,4,6,7]},"source":"Uncu-Zudilin 2106.02959 abstract mentions Konenkov/Hickerson (seen in search). Our sweep2 P=3 finds 1,4,6,7 mod 9 rule."},
+  {"name":"Kanade-Russell mod 12 I5,I6","product":{"M":12,"res":[[1,3,4,6,7,10,11],[2,3,5,6,7,8,11]]},"source":"arXiv:1411.5346 (read)"},
+  {"name":"KNR families 1-9 (flat-partition forbidding)","product":"see known/SWEPT.md","source":"arXiv:1902.00790 (read)"},
+  {"name":"Nandi level-4 A2(2) identities (mod 14)","source":"Takigiku-Tsuchioka 1910.12461 (seen in search)"},
+  {"name":"Primc, Meurman-Primc, Capparelli-Meurman-Primc-Primc coloured identities","source":"Dousse-Konan 1911.13191, 2306.16251 (seen in search)"},
+  {"name":"A2 Rogers-Ramanujan (Andrews-Schilling-Warnaar), cylindric partitions (Corteel-Welsh, Corteel-Dousse-Uncu)","source":"1905.08343, 2011.12828 (seen in search)"},
+  {"name":"Slater's list of 130 (Sills annotated)","source":"Sills 1901.02435; McLaughlin-Sills-Zimmer DS15 / 1901.00946 (seen in search)"}
+ ]
+}
