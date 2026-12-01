@@ -177,3 +177,10 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   ±(k1+1), ±(k0+k1+2) mod 2k+6. Predicts level-5 targets ±2..5, ±1,3,5,7, ±1,4,6,7 mod 16 = confirmed by arXiv:2511.12284
   (Lund, 2025), which attempts level-5 difference conditions via vertex operators: INCOMPLETE (34 leading terms).
   -> target-driven search src/lvl5.py (parity-periodic window-4 rules, 166k) running.
+- 13:25 UTC ** CANDIDATE RESULT **: Using the 11 local conditions of Thm 7.1 of arXiv:2511.12284 (basis of (2,1)-specialised
+  A1(1) level-2 vacuum module; dual via Borcea to A2(2) level-5 L(5Λ0)), ONLY changing the initial condition:
+   no part 1 -> ±2..±5 mod 16 (their theorem);  NO PART 2 -> ±1,±4,±6,±7 mod 16 (= level-5 L(Λ0+2Λ1) product);
+   1 AND 2 AT MOST ONCE -> odd parts (= ±1,3,5,7 mod 16 = L(3Λ0+Λ1)).  The paper says it gives NO partition conditions
+   for those two modules. Verified exact to q^600 (src/a11dp.py) + literal sub-multiset brute force to q^34
+   (src/a11verify.py). Sweep of 2187 starting conditions (a11sweep.py) gives exactly these three products.
+   NEXT: novelty check (Meurman–Primc bases for all A1(1) modules; Borcea duality paper; Lepowsky–Milne), then proof.
