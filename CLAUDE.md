@@ -153,3 +153,10 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   7/7a): NO bivariate product refinement for x marking parts in any residue subset mod 2..6, singletons/pairs mod 9,12,
   #distinct sizes, #repeated sizes (2860 tests), nor weighted (0/1/2 per residue mod 3, 6; 8250 tests); NO non-trivial
   signed products (x=-1, cube roots of unity; only sign on odd parts = q->-q, trivial). Negative "rigidity" result.
+- 13:00 UTC Novelty-first: n-copies-of-n (Agarwal–Andrews) — no computer search found in literature. Built src/ncolour.py
+  (DP over key n+j, O(N^3)); brute-force validated (30 rules); reproduces AA Thm 18 (wd>0 -> not 0,±4 mod 10) and
+  Thm 19 (wd>=0 -> not 0,±6 mod 14). Basic sweep (subscript rule by part parity x wd>=c x smallest-part) gave
+  mod 16 (±2..±5) [same product as Andrews SIP Thm 31 'even subscripts'], mod 20 (odd ∪ ±4), mod 20 (±2..±7),
+  odd-parts — all probably in Agarwal 1988 JNT / Thapar thesis => likely KNOWN. Agent extracting known list.
+- 13:05 Extension (not seen in literature so far): wd threshold depending on parities of both consecutive parts
+  (src/ncolour2.py, ncol_sweep2.py, 23400 rules, N=140).
