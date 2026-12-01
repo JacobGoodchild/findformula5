@@ -101,31 +101,43 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
 
 ## Progress log
 
-- 11:50 Setup. Wake-up scheduled (send_later). Env: python3 + numpy/sympy/mpmath (pip installed), 4 cores.
-- 12:05 Phase 1 lit search started (Kanade–Russell 1411.5346 and KNR 1902.00790 search spaces read via fetch agent;
+- Setup. Wake-up scheduled (send_later). Env: python3 + numpy/sympy/mpmath (pip installed), 4 cores.
+- Phase 1 lit search started (Kanade–Russell 1411.5346 and KNR 1902.00790 search spaces read via fetch agent;
   KR screened to q^30, KNR to q^25; no enumerated ranges). Built src/engine.py (frequency-window rule GFs + product
   detection by exponent periodicity) — reproduces RR, Andrews–Gordon, Göllnitz–Gordon.
-- 12:15 Sweep1 (period P<=2, window<=3, single linear constraint per residue): only known identities (AG, parity-AG of
+- Sweep1 (period P<=2, window<=3, single linear constraint per residue): only known identities (AG, parity-AG of
   Andrews/Kursungoz type mod 8,12,20, dilations). Decision: move to richer space.
-- 12:25 engine2.py: multiple constraints per residue incl. 'indicator' constraints (parts i,j not both present).
+- engine2.py: multiple constraints per residue incl. 'indicator' constraints (parts i,j not both present).
   Reproduces Kanade–Russell mod 9 I1. Sweep2 = distance-2 condition (f_i+f_{i+1}+f_{i+2}<=K3) + per-residue-mod-P caps
   and adjacency bans; strictly contains KR "congruence at distance 1" templates. Running in background (logs/sweep2.log).
-- 12:40 sweep2 (P<=5, K3=2; P<=4 K3=3, indicator bans) -> only RR, GG, Little Gollnitz, KR mod 9 (I1-I4 + 1,4,6,7 Hickerson),
+- sweep2 (P<=5, K3=2; P<=4 K3=3, indicator bans) -> only RR, GG, Little Gollnitz, KR mod 9 (I1-I4 + 1,4,6,7 Hickerson),
   plus trivial decomposable products. engine2 got 'ge' pattern bans; reproduces KR mod 12 I5.
-- 12:55 sweep3 (pattern bans, P<=3): only KR mod 9, KR mod 12 (+2 reflected companions {1,2,5,6,8,9,11},{1,4,5,6,7,9,10}).
-- 13:05 sweep4 overpartition analogues of distance-2 periodic rules (engine3.py, transition caching): ZERO product hits
+- sweep3 (pattern bans, P<=3): only KR mod 9, KR mod 12 (+2 reflected companions {1,2,5,6,8,9,11},{1,4,5,6,7,9,10}).
+- sweep4 overpartition analogues of distance-2 periodic rules (engine3.py, transition caching): ZERO product hits
   (P<=3). Negative result: naive overpartition KR-analogues don't give products.
-- 13:15 sweep5: uniform (P=1) rules: window-W sum <=K, cap c, upward-closed bans on (f_m,f_{m+1}) and (f_m,f_{m+2}).
+- sweep5: uniform (P=1) rules: window-W sum <=K, cap c, upward-closed bans on (f_m,f_{m+1}) and (f_m,f_{m+2}).
   W=2 gives AG + Bressoud (mod 10 etc). W=3,K=4 gives NEW-LOOKING mod 12 hits: c=3, U1={(1,2),(2,1)},
   U2={(1,3),(3,1)}: product excl {0,+-2,+-5} (init (0,1)) and excl {0,+-1,+-2} (init (0,3)). TO CHECK novelty.
-- 13:50 The two level-4 mod-12 hits = Kanade–Russell staircase Identities 7 / 7a (arXiv:1803.02515), SAME forbidden
+- The two level-4 mod-12 hits = Kanade–Russell staircase Identities 7 / 7a (arXiv:1803.02515), SAME forbidden
   patterns (i+(i+1)+(i+1), i+i+(i+1), i+(i+2)^3, i^3+(i+2), i^4; init 1+1, 2+2+2 forbidden). Proved by L. Wang
   arXiv:2609.07822 (abstract read). => KNOWN, dropped. Engine now independently re-finds KR mod 9 (I1-I4 + Hickerson),
   KR mod 12 (I5, I6, I5a, I6a-type companions, 7, 7a). Strong evidence these spaces are exhausted.
-- 14:05 Next: (a) 2-colour uniform rules (sweep7), (b) residue-dependent-level Gordon rules P=3,4 (sweep8).
-- 14:20 sweep7 (2-colour uniform): coupled rule "A,B distinct; no a in A, b in B with |a-b|=1; no a,a' in A with
+- Next: (a) 2-colour uniform rules (sweep7), (b) residue-dependent-level Gordon rules P=3,4 (sweep8).
+- sweep7 (2-colour uniform): coupled rule "A,B distinct; no a in A, b in B with |a-b|=1; no a,a' in A with
   |a-a'|=2" gives products GG x LittleGollnitz mod 8 (4 inits), verified brute force + z-refined to q^40, PROVED via
   q-difference system. BUT then found a trivial bijection: swap colours on odd sizes -> (GG partition, LG partition).
   Same trick explains coupled mod-5 (RR x RR) ones. => proved but TRIVIAL (disguised product). Recorded as negative.
-- 14:40 Lit check of 2203.15378 (Dabbagh), 2507.10020, 1612.05423: none contain it (moot given triviality).
-- 14:40 Launch sweep6: uniform W=4 (distance <=3 bans), aiming at large moduli (our edge: screening to q^120 vs KR q^30).
+- Lit check of 2203.15378 (Dabbagh), 2507.10020, 1612.05423: none contain it (moot given triviality).
+- Launch sweep6: uniform W=4 (distance <=3 bans), aiming at large moduli (our edge: screening to q^120 vs KR q^30).
+- NOTE: earlier entries had guessed clock times that were wrong; removed. Real clock: run start 11:49 UTC, at this note 12:15 UTC. Always use `date -u`.
+- (12:10-12:25 UTC) sweep8 = distinct parts + residue-dependent forbidden differences (Capparelli's rule space).
+  Reproduces Schur, Capparelli 1&2, GG, Little Gollnitz. NEW-LOOKING:
+  * C-family (M,a): forbidden pairs (Mk-a,Mk),(Mk,M(k+1)-a),(Mk-a,M(k+1)-a), others free <-> distinct parts
+    not == -a mod 2M. PROVED (2-state q-difference system -> Lebesgue identity with q->q^M, a->-q^{-a}).
+    Verified M<=8 all a to q^300. Probably a reformulation of dilated Lebesgue (Alladi hierarchy) - novelty TBD.
+  * E1: distinct; m==0(3) bars m+1; m==1 bars m+2,m+3; m==2 bars m+1..m+4  <->  distinct parts not == 4,5 (mod 6).
+    Exact to q^800 + brute. Refined (x: #parts==1 mod3, y: #==2 mod3) matches (-xq;q^6)(-yq^2;q^6)(-q^3;q^3) to q^60
+    => looks like a weight-shift of the Alladi-Andrews-Gordon refined Capparelli identity. Testing shift map
+    phi (m==2 mod 3 -> m-1, m==1 -> m-2) Capparelli -> E1.
+  * Alamoudi–Alladi 2502.04712 read (agent): describes an infinite hierarchy (Euler, Lebesgue, Capparelli) with dilation;
+    does not list C1/E1; companion paper [2] in preparation.
