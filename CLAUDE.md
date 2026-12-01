@@ -141,3 +141,10 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
     phi (m==2 mod 3 -> m-1, m==1 -> m-2) Capparelli -> E1.
   * Alamoudi–Alladi 2502.04712 read (agent): describes an infinite hierarchy (Euler, Lebesgue, Capparelli) with dilation;
     does not list C1/E1; companion paper [2] in preparation.
+- 12:35 UTC USER INTERVENTION: user angry — stop rediscovering/census work; must search an area NO-ONE has searched,
+  check novelty FIRST, then search. All census jobs killed. Census idea dropped.
+- Novelty-first checks: (a) non-local/automaton gap-pattern rules -> already being searched (arXiv:2611.04020 "Automatic
+  partition identities", Nov 2026) -> DROP. (b) Product-type REFINEMENTS (2-variable products, like Alladi–Andrews–Gordon
+  for Capparelli) of KR mod 9 / KR mod 12 / staircase identities: searches found none (Uncu–Zudilin 2106.02959 have
+  finite sum refinements only). -> PURSUE: compute F(x,q), x marking #parts in residue sets mod m, test bivariate
+  product form via bivariate exponent extraction. Control: Capparelli must show AAG refinement.

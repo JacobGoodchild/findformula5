@@ -1,0 +1,37 @@
+rules 56
+done 56 {'cert': 33, 'hit': 5, 'empty': 18}
+rules 240
+done 240 {'cert': 118, 'hit': 8, 'empty': 114}
+rules 992
+done 992 {'cert': 379, 'hit': 13, 'empty': 600}
+rules 504
+done 504 {'cert': 319, 'hit': 33, 'empty': 152}
+rules 4080
+done 4080 {'cert': 2116, 'hit': 52, 'empty': 1912}
+rules 32736
+done 8000 {'cert': 3823, 'hit': 87, 'empty': 4090}
+done 16000 {'cert': 7225, 'hit': 87, 'empty': 8688}
+done 24000 {'cert': 9931, 'hit': 87, 'empty': 13982}
+done 32000 {'cert': 12526, 'hit': 87, 'empty': 19387}
+done 32736 {'cert': 12705, 'hit': 87, 'empty': 19944}
+rules 4088
+done 4088 {'cert': 2843, 'hit': 29, 'empty': 1216}
+rules 65520
+done 8000 {'cert': 5087, 'hit': 28, 'empty': 2885}
+done 16000 {'cert': 9636, 'hit': 50, 'empty': 6314}
+done 24000 {'cert': 14406, 'hit': 52, 'empty': 9542}
+done 32000 {'cert': 18527, 'hit': 59, 'empty': 13414}
+done 40000 {'cert': 22732, 'hit': 59, 'empty': 17209}
+done 48000 {'cert': 26828, 'hit': 62, 'empty': 21110}
+done 56000 {'cert': 30571, 'hit': 67, 'empty': 25362}
+done 64000 {'cert': 34206, 'hit': 67, 'empty': 29727}
+done 65520 {'cert': 34797, 'hit': 67, 'empty': 30656}
+rules 32760
+done 8000 {'cert': 5616, 'hit': 18, 'empty': 2366}
+done 16000 {'cert': 11232, 'hit': 26, 'empty': 4742}
+done 24000 {'cert': 16848, 'hit': 33, 'empty': 7119}
+done 32000 {'cert': 22484, 'hit': 33, 'empty': 9483}
+done 32760 {'cert': 22999, 'hit': 33, 'empty': 9728}
+rules 1048544
+done 8000 {'cert': 4205, 'hit': 10, 'empty': 3785}
+done 16000 {'cert': 8358, 'hit': 10, 'empty': 7632}
