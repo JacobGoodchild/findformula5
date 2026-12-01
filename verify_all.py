@@ -45,8 +45,46 @@ def r1_count(init, N):
 R1 = {(0, 0): {1: 2, 4: 1, 5: 1, 6: 1, 7: 1}, (0, 1): {1: 1, 2: 1, 3: 1, 4: 1, 7: 2},
       (1, 0): {1: 1, 3: 1, 4: 1, 5: 2, 6: 1}, (1, 1): {2: 1, 3: 2, 4: 1, 5: 1, 7: 1}}
 
+# ---------- Result R2: dilated-Lebesgue (M,a) family (proved) ----------
+def r2_rule(M, a, N):
+    """distinct parts; forbidden pairs (Mk-a,Mk),(Mk,M(k+1)-a),(Mk-a,M(k+1)-a); other residues free. Direct DP."""
+    st = {0: [1] + [0]*N}
+    k = 1
+    while M*k - a <= N:
+        nxt = defaultdict(lambda: [0]*(N+1))
+        x, y = M*k - a, M*k
+        for s_, poly in st.items():
+            for X in (0, 1):
+                for Y in (0, 1):
+                    if (X and Y) or (X and s_): continue
+                    w = X*x + Y*y
+                    if w > N: continue
+                    tgt = nxt[1 if (X or Y) else 0]
+                    for i in range(N+1-w):
+                        if poly[i]: tgt[i+w] += poly[i]
+        st = nxt; k += 1
+    tot = [0]*(N+1)
+    for p in st.values():
+        for i in range(N+1): tot[i] += p[i]
+    for n in range(1, N+1):
+        if n % M not in (0, (M - a) % M):
+            for i in range(N, n-1, -1): tot[i] += tot[i-n]
+    return tot
+def distinct_avoid(r, mod, N):
+    a = [1] + [0]*N
+    for n in range(1, N+1):
+        if n % mod != r % mod:
+            for i in range(N, n-1, -1): a[i] += a[i-n]
+    return a
+
 def main():
     ok_all = True
+    NN = min(N, 300)
+    for M in range(2, 9):
+        for a in range(1, M):
+            ok = r2_rule(M, a, NN) == distinct_avoid(-a, 2*M, NN); ok_all &= ok
+            if not ok: print('R2 FAIL', M, a)
+    print(f'R2 (M,a) family, 2<=M<=8, all a, to q^{NN}:', 'OK' if ok_all else 'FAIL')
     for init, e in R1.items():
         c = r1_count(init, min(N, 200)); p = product_series(e, 8, min(N, 200))
         ok = c == p; ok_all &= ok
