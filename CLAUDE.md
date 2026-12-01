@@ -123,3 +123,9 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   arXiv:2609.07822 (abstract read). => KNOWN, dropped. Engine now independently re-finds KR mod 9 (I1-I4 + Hickerson),
   KR mod 12 (I5, I6, I5a, I6a-type companions, 7, 7a). Strong evidence these spaces are exhausted.
 - 14:05 Next: (a) 2-colour uniform rules (sweep7), (b) residue-dependent-level Gordon rules P=3,4 (sweep8).
+- 14:20 sweep7 (2-colour uniform): coupled rule "A,B distinct; no a in A, b in B with |a-b|=1; no a,a' in A with
+  |a-a'|=2" gives products GG x LittleGollnitz mod 8 (4 inits), verified brute force + z-refined to q^40, PROVED via
+  q-difference system. BUT then found a trivial bijection: swap colours on odd sizes -> (GG partition, LG partition).
+  Same trick explains coupled mod-5 (RR x RR) ones. => proved but TRIVIAL (disguised product). Recorded as negative.
+- 14:40 Lit check of 2203.15378 (Dabbagh), 2507.10020, 1612.05423: none contain it (moot given triviality).
+- 14:40 Launch sweep6: uniform W=4 (distance <=3 bans), aiming at large moduli (our edge: screening to q^120 vs KR q^30).
