@@ -191,3 +191,4 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
   Lesson: MP-type linear 'skip' triple constraints (f_{3j+2}+f_{3j}+f_{3j-1}<=k) were NOT in my earlier sweep spaces.
 - Next idea: such MP-type linear triple constraints with other periods / sums might give a LOCAL rule for A2(2) EVEN
   levels (Nandi level 4 needs a non-local condition; level 6 open). Check novelty of any hit.
+- 13:55 UTC User stopped the run. All jobs killed. Level-6 A2(2) growth-guided search (src/lvl6*.py) left unfinished.
