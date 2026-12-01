@@ -118,3 +118,8 @@ Go: write `CLAUDE.md`, set up any wake-ups, then start Phase 1.
 - 13:15 sweep5: uniform (P=1) rules: window-W sum <=K, cap c, upward-closed bans on (f_m,f_{m+1}) and (f_m,f_{m+2}).
   W=2 gives AG + Bressoud (mod 10 etc). W=3,K=4 gives NEW-LOOKING mod 12 hits: c=3, U1={(1,2),(2,1)},
   U2={(1,3),(3,1)}: product excl {0,+-2,+-5} (init (0,1)) and excl {0,+-1,+-2} (init (0,3)). TO CHECK novelty.
+- 13:50 The two level-4 mod-12 hits = Kanade–Russell staircase Identities 7 / 7a (arXiv:1803.02515), SAME forbidden
+  patterns (i+(i+1)+(i+1), i+i+(i+1), i+(i+2)^3, i^3+(i+2), i^4; init 1+1, 2+2+2 forbidden). Proved by L. Wang
+  arXiv:2609.07822 (abstract read). => KNOWN, dropped. Engine now independently re-finds KR mod 9 (I1-I4 + Hickerson),
+  KR mod 12 (I5, I6, I5a, I6a-type companions, 7, 7a). Strong evidence these spaces are exhausted.
+- 14:05 Next: (a) 2-colour uniform rules (sweep7), (b) residue-dependent-level Gordon rules P=3,4 (sweep8).
